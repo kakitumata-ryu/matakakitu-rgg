@@ -3,8 +3,10 @@
   const $ = id => document.getElementById(id);
   const search = $("birthday-search"), month = $("birthday-month"), sort = $("birthday-sort");
   const list = $("birthday-list"), count = $("birthday-count"), empty = $("birthday-empty");
-  const aInput = $("compare-a"), bInput = $("compare-b"), options = $("birthday-compare-options"), result = $("compare-result");
-  const customCharacter = $("compare-custom-character"), customDateInput = $("compare-custom-date"), customResult = $("custom-date-result");
+  const aInput = $("compare-a"), bInput = $("compare-b"), result = $("compare-result");
+  const aSuggestions = $("compare-a-suggestions"), bSuggestions = $("compare-b-suggestions");
+  const customCharacter = $("compare-custom-character"), customCharacterSuggestions = $("custom-character-suggestions");
+  const customDateInput = $("compare-custom-date"), customResult = $("custom-date-result");
   const today = new Date();
   today.setHours(0,0,0,0);
   const DAY_MS = 86400000;
@@ -94,13 +96,6 @@
   }
   search.addEventListener("input",render); month.addEventListener("change",render); sort.addEventListener("change",render);
 
-  records.forEach(r=>{
-    const op=document.createElement("option");
-    op.value=r.name;
-    op.label=`${r.year}年${r.month}月${r.day}日`;
-    options.appendChild(op);
-  });
-
   function compare(){
     const nameA=aInput.value.trim(), nameB=bInput.value.trim();
     const a=records.find(r=>r.name===nameA), b=records.find(r=>r.name===nameB);
@@ -128,8 +123,118 @@
       <p>現在の年齢：${escapeHtml(a.name)} ${ageAtToday(a)}歳 ／ ${escapeHtml(b.name)} ${ageAtToday(b)}歳</p>
       <p>現在の年齢差：<strong>${ageDiff}歳</strong></p>`;
   }
-  aInput.addEventListener("input",compare); bInput.addEventListener("input",compare);
-  aInput.addEventListener("change",compare); bInput.addEventListener("change",compare);
+  // datalistはiOS Safariなどで候補の出方・選択操作が不安定なため、
+  // タップできる独自候補リストにする。PC／スマホ共通で同じ操作に統一。
+  function attachBirthdayAutocomplete(input, panel, onSelect) {
+    let shown = [];
+    let activeIndex = -1;
+    let hideTimer = null;
+
+    const close = () => {
+      panel.hidden = true;
+      input.setAttribute("aria-expanded", "false");
+      input.removeAttribute("aria-activedescendant");
+      activeIndex = -1;
+    };
+
+    const markActive = () => {
+      const buttons = [...panel.querySelectorAll(".birthday-suggestion")];
+      buttons.forEach((button, index) => {
+        button.classList.toggle("is-active", index === activeIndex);
+        button.setAttribute("aria-selected", index === activeIndex ? "true" : "false");
+      });
+      if (activeIndex >= 0 && buttons[activeIndex]) {
+        input.setAttribute("aria-activedescendant", buttons[activeIndex].id);
+        buttons[activeIndex].scrollIntoView({ block: "nearest" });
+      } else {
+        input.removeAttribute("aria-activedescendant");
+      }
+    };
+
+    const choose = name => {
+      if (!name) return;
+      input.value = name;
+      close();
+      onSelect();
+    };
+
+    const show = (query = "") => {
+      const q = query.trim().toLocaleLowerCase();
+      let matches = records.filter(r => !q || r.name.toLocaleLowerCase().includes(q));
+      matches.sort((x, y) => {
+        if (q) {
+          const xs = x.name.toLocaleLowerCase().startsWith(q) ? 0 : 1;
+          const ys = y.name.toLocaleLowerCase().startsWith(q) ? 0 : 1;
+          if (xs !== ys) return xs - ys;
+        }
+        return x.name.localeCompare(y.name, "ja");
+      });
+      const total = matches.length;
+      shown = matches.slice(0, 12);
+      activeIndex = -1;
+
+      if (!shown.length) {
+        panel.innerHTML = '<span class="birthday-suggestion-empty">該当するキャラクターはいません。</span>';
+      } else {
+        panel.innerHTML = shown.map((r, index) =>
+          `<button type="button" class="birthday-suggestion" role="option" aria-selected="false" id="${panel.id}-option-${index}" data-name="${escapeHtml(r.name)}">
+            <span>${escapeHtml(r.name)}</span><small>${r.year}年 ${r.month}月${r.day}日</small>
+          </button>`
+        ).join("") + (total > shown.length ? `<span class="birthday-suggestion-more">ほか${total - shown.length}件。名前を追加して絞り込めます。</span>` : "");
+      }
+      panel.hidden = false;
+      input.setAttribute("aria-expanded", "true");
+    };
+
+    input.addEventListener("focus", () => {
+      if (hideTimer) clearTimeout(hideTimer);
+      show(input.value);
+    });
+    input.addEventListener("input", () => {
+      if (hideTimer) clearTimeout(hideTimer);
+      show(input.value);
+      onSelect();
+    });
+    input.addEventListener("blur", () => {
+      // タップ端末で候補のpointerイベントが届く前に閉じないよう少し待つ。
+      hideTimer = setTimeout(close, 220);
+    });
+    input.addEventListener("keydown", event => {
+      if (event.key === "ArrowDown") {
+        if (panel.hidden) show(input.value);
+        if (shown.length) { event.preventDefault(); activeIndex = Math.min(activeIndex + 1, shown.length - 1); markActive(); }
+      } else if (event.key === "ArrowUp") {
+        if (shown.length) { event.preventDefault(); activeIndex = Math.max(activeIndex - 1, 0); markActive(); }
+      } else if (event.key === "Enter") {
+        if (!panel.hidden && activeIndex >= 0 && shown[activeIndex]) {
+          event.preventDefault(); choose(shown[activeIndex].name);
+        } else {
+          const exact = records.find(r => r.name === input.value.trim());
+          if (exact) { event.preventDefault(); choose(exact.name); }
+        }
+      } else if (event.key === "Escape") {
+        close();
+      }
+    });
+
+    // pointerdownで選択を確定するため、スマホのタップでもblurに負けない。
+    panel.addEventListener("pointerdown", event => {
+      const button = event.target.closest(".birthday-suggestion");
+      if (!button) return;
+      event.preventDefault();
+      if (hideTimer) clearTimeout(hideTimer);
+      choose(button.dataset.name);
+    });
+    // Pointer Events非対応環境向けフォールバック。
+    panel.addEventListener("click", event => {
+      const button = event.target.closest(".birthday-suggestion");
+      if (!button) return;
+      if (input.value !== button.dataset.name) choose(button.dataset.name);
+    });
+  }
+
+  attachBirthdayAutocomplete(aInput, aSuggestions, compare);
+  attachBirthdayAutocomplete(bInput, bSuggestions, compare);
 
   function parseDateInput(value) {
     if(!value) return null;
@@ -172,8 +277,7 @@
         <p>${escapeHtml(r.name)}が生まれるまで：<strong>${gapText(g)}</strong></p>`;
     }
   }
-  customCharacter.addEventListener("input",compareCustomDate);
-  customCharacter.addEventListener("change",compareCustomDate);
+  attachBirthdayAutocomplete(customCharacter, customCharacterSuggestions, compareCustomDate);
   customDateInput.addEventListener("input",compareCustomDate);
   customDateInput.addEventListener("change",compareCustomDate);
 
