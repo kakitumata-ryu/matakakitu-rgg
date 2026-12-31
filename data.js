@@ -906,7 +906,7 @@ window.records = [
     "reading": "れいめん",
     "couple": "柏真",
     "description": "柏木さんが、妊娠しているらしい！？！！？",
-    "tags": "",
+    "tags": "リクエスト",
     "falling": [
       "おまえ一人の問題じゃねえんだ",
       "また、できちまった……",
