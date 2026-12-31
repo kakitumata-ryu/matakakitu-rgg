@@ -56,7 +56,7 @@ window.records = [
     "reading": "ついったーごっこ",
     "couple": "桐真",
     "description": "SNSで繋がり通づけていた二人のお話",
-    "tags": "真島誕",
+    "tags": "真誕",
     "falling": [
       "桐生ちゃんみてる？",
       "既読、ついてますけど",
@@ -73,7 +73,7 @@ window.records = [
     "reading": "とくべつなひのこころのこり",
     "couple": "佐真",
     "description": "心残りを漸く清算できた話",
-    "tags": "真島誕,生存if",
+    "tags": "真誕,生存if",
     "falling": [
       "嘘っぱちやん。なぁ",
       "おおきに、また一年後",
@@ -90,7 +90,7 @@ window.records = [
     "reading": "しんやにじのひなんばしょ",
     "couple": "柏真",
     "description": "たった一日、一か所だけの逃げ場の話",
-    "tags": "真島誕,連作",
+    "tags": "真誕,連作",
     "falling": [
       "エッチなことする気なん？",
       "十四日がいやなんや",
@@ -107,7 +107,7 @@ window.records = [
     "reading": "しんやにじのひなんばしょ２",
     "couple": "柏真",
     "description": "深夜2時の避難場所。その先の話。",
-    "tags": "真島誕,連作",
+    "tags": "真誕,連作",
     "falling": [
       "",
       "",
@@ -124,7 +124,7 @@ window.records = [
     "reading": "えんじいろのたいよう",
     "couple": "西真",
     "description": "温もりにほんの少しだけ救われる話",
-    "tags": "真島誕",
+    "tags": "真誕",
     "falling": [
       "偉いなぁ",
       "まっじっまっくーんッ！",
@@ -141,7 +141,7 @@ window.records = [
     "reading": "ねんにいちどのはっぴーでい",
     "couple": "その他真島関連",
     "description": "親父の誕生日を祝いたい子の話",
-    "tags": "真島誕,お気に入り",
+    "tags": "真誕,お気に入り",
     "falling": [
       "ぬーん、全然思い出せん",
       "これが限界ですよぉ～！",
@@ -158,7 +158,7 @@ window.records = [
     "reading": "ねむりひめ",
     "couple": "ノア真",
     "description": "不思議な冒険を夢見る話",
-    "tags": "真島誕",
+    "tags": "真誕",
     "falling": [
       "船長！遠くに船影だ！",
       "ね、船長。起きてる？",
@@ -415,7 +415,7 @@ window.records = [
     "description": "ナニコレ",
     "tags": "早書きチャレンジ,リクエスト？",
     "falling": [
-      "柏木っは、冷麺を作っていた──！",
+      "柏木は、冷麺を作っていた──！",
       "冷麺にする？",
       ""
     ],
@@ -596,7 +596,7 @@ window.records = [
   },
   {
     "id": "36",
-    "title": "俺の子",
+    "title": "俺の子　第一子 母になる",
     "reading": "おれのこ",
     "couple": "桐真",
     "description": "家族になろうよ",
@@ -766,7 +766,7 @@ window.records = [
   },
   {
     "id": "46",
-    "title": "昨夜はおたのしみでしたね",
+    "title": "昨日はおたのしみでしたね",
     "reading": "きのうはおたのしみでしたね",
     "couple": "桐真",
     "description": "お腹を押したかった",
@@ -877,6 +877,329 @@ window.records = [
       "半端なことする気はないで",
       "楽しみで仕方ないわぁ！",
       "お前は変わらずウチにいた"
+    ],
+    "adult": false,
+    "grave": false,
+    "caution": "",
+    "_href": ""
+  },
+  {
+    "id": "53",
+    "title": "胸いっぱい",
+    "reading": "むねいっぱい",
+    "couple": "柏真",
+    "description": "パイ揉んでる話。FFさんのイラストからインスピレーションを得て描かせて貰ったもの。",
+    "tags": "",
+    "falling": [
+      "枕木さん",
+      "おまえは俺のオンナだからな",
+      ""
+    ],
+    "adult": false,
+    "grave": false,
+    "caution": "",
+    "_href": ""
+  },
+  {
+    "id": "54",
+    "title": "冷麺",
+    "reading": "れいめん",
+    "couple": "柏真",
+    "description": "柏木さんが、妊娠しているらしい！？！！？",
+    "tags": "",
+    "falling": [
+      "おまえ一人の問題じゃねえんだ",
+      "また、できちまった……",
+      ""
+    ],
+    "adult": false,
+    "grave": false,
+    "caution": "",
+    "_href": ""
+  },
+  {
+    "id": "55",
+    "title": "冥土へメイドと毎度",
+    "reading": "めいどへめいどとまいど",
+    "couple": "桐真",
+    "description": "メイドに嫉妬する真とメイドをみたい桐の話。FFさんのイラストからインスピレーション！ほんまにありがとう",
+    "tags": "",
+    "falling": [
+      "おれは白パンティーの方が好きだ",
+      "ここがおれの、めいどだったのだ",
+      "やはり悪くない"
+    ],
+    "adult": false,
+    "grave": false,
+    "caution": "",
+    "_href": ""
+  },
+  {
+    "id": "56",
+    "title": "俺の子　番外編 ハロウィン",
+    "reading": "おれのこ2",
+    "couple": "桐真",
+    "description": "一家のハロウィンでの一幕",
+    "tags": "こーろ",
+    "falling": [
+      "ゴローのきもちは　とどかないのだ。",
+      "『とりっく　おあ　とりーと』",
+      ""
+    ],
+    "adult": true,
+    "grave": false,
+    "caution": "ころ虐あり",
+    "_href": ""
+  },
+  {
+    "id": "57",
+    "title": "人を呪わば",
+    "reading": "ひとをのろわば",
+    "couple": "桐真",
+    "description": "斎沖の労咳ネタ。書きたくなった勢いでいつの間にか書いていた。",
+    "tags": "斎沖,死ネタ,転生ネタ",
+    "falling": [
+      "呪われてもーた",
+      "生きる理由をくれ",
+      ""
+    ],
+    "adult": false,
+    "grave": false,
+    "caution": "",
+    "_href": ""
+  },
+  {
+    "id": "58",
+    "title": "俺の子　番外編 大きな魔羅ろ不思議の一日",
+    "reading": "おれのこ3",
+    "couple": "桐真",
+    "description": "こーろがえっちする！",
+    "tags": "こーろ,ころ桐真,ころ桐ころ真,真ころ真",
+    "falling": [
+      "いまラクにしたるから、",
+      "アホらしい夢だと思いたい",
+      "立派な男の子やな"
+    ],
+    "adult": true,
+    "grave": false,
+    "caution": "CPが大渋滞！！",
+    "_href": ""
+  },
+  {
+    "id": "59",
+    "title": "止めないで止めさせて",
+    "reading": "とめないでやめさせて",
+    "couple": "柏真",
+    "description": "3後こっそり真に匿われていた柏が、冴脱獄で病んでるのを見る話。",
+    "tags": "リクエスト",
+    "falling": [
+      "もしも、体がうごくなら",
+      "俺んこと殺しに来てくれるから",
+      ""
+    ],
+    "adult": false,
+    "grave": false,
+    "caution": "",
+    "_href": ""
+  },
+  {
+    "id": "60",
+    "title": "誰も知らないはずの【　】",
+    "reading": "だれもしらないはずの",
+    "couple": "佐真",
+    "description": "佐川の誕生日を知らない話",
+    "tags": "佐誕",
+    "falling": [
+      "フリをしている。",
+      "一体何がしたいんやこいつ",
+      ""
+    ],
+    "adult": false,
+    "grave": false,
+    "caution": "",
+    "_href": ""
+  },
+  {
+    "id": "61",
+    "title": "誕生日の特別",
+    "reading": "たんじょうびのとくべつ",
+    "couple": "冴真",
+    "description": "2026年冴誕ねた。17歳の誕生日の話。",
+    "tags": "冴誕",
+    "falling": [
+      "ほな、体もらおか",
+      "一緒に祝ってほしいんや！",
+      ""
+    ],
+    "adult": false,
+    "grave": false,
+    "caution": "",
+    "_href": ""
+  },
+  {
+    "id": "62",
+    "title": "節目の日",
+    "reading": "ふしめのひ",
+    "couple": "冴真",
+    "description": "2026年冴誕ねた。20歳の誕生日の話。",
+    "tags": "冴誕",
+    "falling": [
+      "マーキングしたっただけや",
+      "関西弁はどこいってもうたんやろな",
+      ""
+    ],
+    "adult": false,
+    "grave": false,
+    "caution": "",
+    "_href": ""
+  },
+  {
+    "id": "63",
+    "title": "空白の席",
+    "reading": "くうはくのせき",
+    "couple": "冴真",
+    "description": "2026年冴誕ねた。45歳の誕生日の話。",
+    "tags": "冴誕",
+    "falling": [
+      "暖かなパーティーの夢だった",
+      "すまん。忘れてた。",
+      ""
+    ],
+    "adult": false,
+    "grave": false,
+    "caution": "",
+    "_href": ""
+  },
+  {
+    "id": "64",
+    "title": "あなたのための女の子",
+    "reading": "あなたのためのおんなのこ",
+    "couple": "その他真島関連",
+    "description": "真島さんが女体化する",
+    "tags": "ユキ真,女体化,あなたの推しカプを書きたい企画",
+    "falling": [
+      "私に夢を見せてください！",
+      "定員1名の特別なんや",
+      ""
+    ],
+    "adult": false,
+    "grave": false,
+    "caution": "",
+    "_href": ""
+  },
+  {
+    "id": "65",
+    "title": "虎児と郭公",
+    "reading": "かじとかっこう",
+    "couple": "その他真島以外",
+    "description": "若いときの二人と、食われるまで",
+    "tags": "嶋佐,あなたの推しカプを書きたい企画",
+    "falling": [
+      "じゃあな",
+      "",
+      ""
+    ],
+    "adult": false,
+    "grave": false,
+    "caution": "",
+    "_href": ""
+  },
+  {
+    "id": "66",
+    "title": "あなたへ向けて伸びる竹",
+    "reading": "あなたへむけてのびるたけ",
+    "couple": "その他真島以外",
+    "description": "記憶喪失生存if",
+    "tags": "峯大,あなたの推しカプを書きたい企画",
+    "falling": [
+      "お疲れ様です。六代目",
+      "いってらっしゃいませ",
+      ""
+    ],
+    "adult": false,
+    "grave": false,
+    "caution": "",
+    "_href": ""
+  },
+  {
+    "id": "67",
+    "title": "大人の流儀",
+    "reading": "おとなのりゅうぎ",
+    "couple": "その他真島関連",
+    "description": "龍司が真島と約束をする話",
+    "tags": "龍真,あなたの推しカプを書きたい企画",
+    "falling": [
+      "たこ焼き冷めるで",
+      "",
+      ""
+    ],
+    "adult": false,
+    "grave": false,
+    "caution": "",
+    "_href": ""
+  },
+  {
+    "id": "68",
+    "title": "百薬の長",
+    "reading": "ひゃくやくのちょう",
+    "couple": "佐真",
+    "description": "佐真の体調不良ねた",
+    "tags": "あなたの推しカプを書きたい企画",
+    "falling": [
+      "なに、泣いてんの",
+      "",
+      ""
+    ],
+    "adult": false,
+    "grave": false,
+    "caution": "",
+    "_href": ""
+  },
+  {
+    "id": "69",
+    "title": "海の上",
+    "reading": "うみのうえ",
+    "couple": "冴真",
+    "description": "8外後。いろんな思いを胸に日本へと帰る二人の話",
+    "tags": "あなたの推しカプを書きたい企画",
+    "falling": [
+      "そら、難儀な休みやのう",
+      "",
+      ""
+    ],
+    "adult": false,
+    "grave": false,
+    "caution": "",
+    "_href": ""
+  },
+  {
+    "id": "70",
+    "title": "ホレタヨワミ",
+    "reading": "ほれたよわみ",
+    "couple": "その他真島関連",
+    "description": "モブに劣情向けられて捕まってしまう支配人のはなし",
+    "tags": "モブ真,あなたの推しカプを書きたい企画",
+    "falling": [
+      "好きなんです。あなたが",
+      "",
+      ""
+    ],
+    "adult": true,
+    "grave": false,
+    "caution": "",
+    "_href": ""
+  },
+  {
+    "id": "71",
+    "title": "あなたはあまい",
+    "reading": "あなたはあまい",
+    "couple": "その他真島関連",
+    "description": "毒盛られた大吾にあまああまの真の話",
+    "tags": "大真,あなたの推しカプを書きたい企画",
+    "falling": [
+      "甘くて苦い、味がした",
+      "",
+      ""
     ],
     "adult": false,
     "grave": false,

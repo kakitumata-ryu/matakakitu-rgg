@@ -24,7 +24,7 @@
 </main>
 <script>
 const id = new URLSearchParams(location.search).get("id");
-const adultIds = ["022", "025", "026", "028", "029", "036", "041", "043", "044", "046", "050"];
+const adultIds = ["022", "025", "026", "028", "029", "036", "041", "043", "044", "046", "050", "056", "058", "070"];
 const target = adultIds.includes(String(id).padStart(3,"0"))
   ? "works/adult/" + String(id).padStart(3,"0") + ".html"
   : "adult.html";
